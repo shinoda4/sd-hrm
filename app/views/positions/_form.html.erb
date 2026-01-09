@@ -1,0 +1,31 @@
+<%= form_with(model: position) do |form| %>
+  <% if position.errors.any? %>
+    <div>
+      <h2><%= pluralize(position.errors.count, "个错误") %> 导致无法保存:</h2>
+      <ul>
+        <% position.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+
+  <div>
+    <div>
+      <%= form.label :name, "职位名称", class: "block" %>
+      <%= form.text_field :name %>
+    </div>
+
+
+    <div>
+      <%= form.label :description, "职位描述", class: "block" %>
+      <%= form.text_area :description %>
+    </div>
+
+    <div>
+      <%= form.submit "保存职位" %>
+      <%= link_to "取消", positions_path %>
+    </div>
+  </div>
+<% end %>

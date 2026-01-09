@@ -1,0 +1,47 @@
+<%= form_with(model: department) do |form| %>
+  <% if department.errors.any? %>
+    <div>
+      <h2><%= pluralize(department.errors.count, "个错误") %> 导致无法保存:</h2>
+      <ul>
+        <% department.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <div>
+      <%= form.label :name, "部门名称", class: "block" %>
+      <%= form.text_field :name %>
+    </div>
+
+    <div>
+      <%= form.label :parent_id, "上级部门", class: "block" %>
+      <%= form.collection_select :parent_id,
+                                 Department.where.not(id: department.id), # 排除自己
+                                 :id, :name,
+                                 { include_blank: "无 (作为顶级部门)" }
+      %>
+      <p>留空表示该部门为公司最高层级部门。</p>
+    </div>
+
+    <div>
+      <%= form.label :description, "职能描述", class: "block" %>
+      <%= form.text_area :description, rows: 4 %>
+    </div>
+
+    <div>
+      <%= form.submit "保存部门" %>
+
+      <% if department.persisted? %>
+        <%= link_to "取消", department_path(department) %>
+        <%= link_to "返回列表", departments_path %>
+      <% else %>
+        <%= link_to "返回列表", departments_path %>
+      <% end %>
+
+
+    </div>
+  </div>
+<% end %>

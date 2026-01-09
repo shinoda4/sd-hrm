@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>职位管理 - ProHRMS</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+</head>
+
+<body class="min-h-full flex flex-col">
+<%= render "layouts/header" %>
+
+<% if notice %>
+  <p class="font-green"><%= notice %></p>
+<% end %>
+<% if alert %>
+  <p>
+    <%= alert %>
+  </p>
+<% end %>
+<main class="flex flex-1">
+
+  <%= render "positions/sidebar" %>
+
+  <div class="flex-1 p-6  ">
+    <%= yield %>
+  </div>
+
+</main>
+</body>
+</html>

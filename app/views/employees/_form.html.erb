@@ -1,0 +1,50 @@
+
+<%= turbo_frame_tag "employee_form" do  %>
+  <%= form_with model: employee do |f| %>
+
+    <div>
+      <%= f.label :last_name, "姓氏", class: "block" %>
+      <%= f.text_field :last_name %>
+    </div>
+
+    <div>
+      <%= f.label :first_name, "名字", class: "block" %>
+      <%= f.text_field :first_name %>
+    </div>
+
+    <div>
+      <%= f.label :full_name, "全名", class: "block" %>
+      <%= f.text_field :full_name %>
+    </div>
+
+    <div>
+      <%= f.label :department_id, "部门", class: "block" %>
+      <%= f.collection_select :department_id,
+                              Department.all,
+                              :id, :name,
+                              { include_blank: "无" }
+      %>
+    </div>
+
+    <div>
+      <%= f.label :position, "职位", class: "block" %>
+      <%= f.collection_select :position_id,
+                              Position.all,
+                              :id, :name,
+                              { include_blank: "无" } %>
+    </div>
+
+    <div>
+      <%= f.submit "保存员工", data: { turbo: false } %>
+      <% if employee.persisted? %>
+        <%= link_to "取消", employee_path(employee), data: { turbo: false} %>
+        <%= link_to "返回列表", employees_path %>
+      <% else %>
+        <%= link_to "返回列表", employees_path %>
+      <% end %>
+    </div>
+
+  <% end %>
+<% end %>
+
+

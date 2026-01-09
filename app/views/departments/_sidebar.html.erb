@@ -1,0 +1,26 @@
+<nav>
+<div>
+
+
+    <h3>
+      部门管理
+    </h3>
+
+    <ul>
+      <li>
+        <%= link_to departments_path do %>
+          <span>所有部门</span>
+        <% end %>
+      </li>
+
+      <li>
+        <%= link_to new_department_path do %>
+          <span>
+           新建部门
+          </span>
+        <% end %>
+      </li>
+
+    </ul>
+</div>
+</nav>

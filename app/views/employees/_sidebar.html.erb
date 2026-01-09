@@ -1,0 +1,25 @@
+<nav>
+  <div>
+    <h3>
+      员工管理
+    </h3>
+
+    <ul>
+      <li>
+        <%= link_to employees_path do %>
+          <span>所有员工</span>
+        <% end %>
+      </li>
+
+      <li>
+        <%= link_to new_employee_path do %>
+          <span>
+            新建员工
+          </span>
+        <% end %>
+      </li>
+
+    </ul>
+  </div>
+
+</nav>

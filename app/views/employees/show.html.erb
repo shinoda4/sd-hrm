@@ -1,0 +1,11 @@
+<h1>员工详情</h1>
+
+<%= link_to "删除", @employee, data: { turbo_method: :delete, turbo_confirm: "确定删除吗？" } %>
+
+<%= render @employee %>
+
+<hr>
+
+<%= link_to "返回列表", employees_path %>
+
+<%= link_to "编辑", edit_employee_path %>

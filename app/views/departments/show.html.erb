@@ -1,0 +1,71 @@
+<div>
+  <div>
+    <div>
+      <%= link_to "返回", departments_path %>
+      <h1><%= @department.name %></h1>
+    </div>
+
+    <div>
+      <%= link_to "编辑", edit_department_path(@department) %>
+
+      <%= link_to "删除",
+                  @department,
+                  data: { turbo_method: :delete, turbo_confirm: "确定删除吗？" } %>
+    </div>
+  </div>
+
+  <div>
+
+    <div>
+      <h2>部门信息</h2>
+
+      <div>
+        <div>
+          <span>上级部门:</span>
+          <span><%= @department.parent&.name || "无 (顶级部门)" %></span>
+        </div>
+
+        <div>
+          <span>描述:</span>
+          <p><%= @department.description %></p>
+        </div>
+      </div>
+
+      <div>
+        <h3>下级子部门:</h3>
+        <% if @department.children.any? %>
+          <ul>
+            <% @department.children.each do |child| %>
+              <li><%= link_to child.name, child %></li>
+            <% end %>
+          </ul>
+        <% else %>
+          <span>无子部门</span>
+        <% end %>
+      </div>
+    </div>
+
+    <div>
+
+      <h2>部门员工 (<%= @department.employees.count %>)</h2>
+
+
+      <% if @department.employees.any? %>
+        <div>
+          <% @department.employees.each do |employee| %>
+            <div>
+              <div>
+                <span><%= employee.full_name %></span>
+
+              </div>
+              <%= link_to "详情", employee_path(employee) %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p>暂无员工</p>
+      <% end %>
+    </div>
+
+  </div>
+</div>

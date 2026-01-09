@@ -1,0 +1,38 @@
+
+<nav class="flex items-center justify-between p-4">
+
+  <!-- 左侧 Logo -->
+  <strong class="text-2xl">ProHRMS</strong>
+
+  <% if user_signed_in? %>
+
+    <!-- 右侧整体区 -->
+    <div class="flex items-center gap-6">
+
+
+
+      <!-- 菜单 -->
+      <ul class="flex items-center gap-4">
+        <li><%= link_to "仪表盘 (Dashboard)", root_path %></li>
+
+        <% if current_user.hr? || current_user.admin? || current_user.manager? %>
+          <li><%= link_to "员工管理", employees_path %></li>
+          <li><%= link_to "部门管理", departments_path %></li>
+          <li><%= link_to "职位管理", positions_path %></li>
+        <% end %>
+        <!-- 用户欢迎信息 -->
+        <span>
+          欢迎, <%= current_user.email %> (<%= current_user.role %>)
+        </span>
+        <li>
+          <%= button_to "退出登录", destroy_user_session_path, method: :delete %>
+        </li>
+      </ul>
+
+    </div>
+
+  <% else %>
+    <%= link_to "登录", new_user_session_path %>
+  <% end %>
+
+</nav>

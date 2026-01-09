@@ -1,0 +1,33 @@
+<div>
+  <div>
+    <div>
+      <h1>职位管理</h1>
+      <p></p>
+    </div>
+
+    <%= link_to new_position_path do %>
+      新建职位
+    <% end %>
+  </div>
+
+  <div class="grid grid-cols-3">
+    <div class="col-span-1 font-bold">职位名称</div>
+    <div class="col-span-1 font-bold">描述</div>
+    <div class="col-span-1 font-bold">操作</div>
+
+
+    <% @positions.each do |position| %>
+      <div class="col-span-1">
+        <span><%= position.name %></span>
+      </div>
+      <div class="col-span-1">
+        <span><%= position.description %></span>
+      </div>
+      <div class="col-span-1">
+        <%= link_to "查看", position %>
+        <span>|</span>
+        <%= link_to "编辑", edit_position_path(position) %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<p><strong>姓氏:</strong> <%= @employee.last_name %></p>
+<p><strong>名字:</strong> <%= @employee.first_name %></p>
+<p><strong>全名:</strong> <%= @employee.full_name %></p>
+<p><strong>Email:</strong> <%= @employee.email %></p>
+<p><strong>部门:</strong> <%= @employee.department&.name %></p>
+<p><strong>职位:</strong> <%= @employee.position&.name %></p>
+<p><strong>直属经理:</strong> <%= @employee.manager&.full_name %></p>

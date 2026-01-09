@@ -1,0 +1,33 @@
+
+<div>
+  <div>
+    <div>
+      <%= link_to "返回", positions_path %>
+      <h1>职位详情</h1>
+    </div>
+
+
+    <div>
+      <%= link_to "编辑", edit_position_url(@position) %>
+      <%= button_to "删除", @position, method: :delete %>
+    </div>
+  </div>
+
+
+  <div>
+    <label>
+      职位名称
+    </label>
+    <div>
+      <%= @position.name %>
+    </div>
+
+    <label>
+      职位描述
+    </label>
+
+    <div>
+      <%= @position.description %>
+    </div>
+  </div>
+</div>
