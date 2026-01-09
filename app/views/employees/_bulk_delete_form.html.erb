@@ -1,0 +1,8 @@
+<%= form_with url: bulk_delete_employees_path, method: :post, id: "bulk-delete-form", data: { action: "submit->employee#bulkDelete" } do |f| %>
+  <div class="col-span-5 mt-4 hidden p-3" data-employee-target="bar">
+    <span class="mr-4">已选择 <span data-employee-target="count">0</span> 项</span>
+    <%= f.submit "批量删除",
+                 class: "text-red-600 cursor-pointer",
+                 data: { turbo_confirm: "确定要删除吗？" } %>
+  </div>
+<% end %>

@@ -1,0 +1,7 @@
+<%= form_with url: import_employees_path, multipart: true do |f| %>
+  <div>
+    <%= f.file_field :file, accept: ".csv" %>       <%= f.submit "导入 CSV" %>
+  </div>
+<% end %>
+
+

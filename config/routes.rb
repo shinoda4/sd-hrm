@@ -4,7 +4,12 @@ Rails.application.routes.draw do
 
   resources :home
   resources :employees do
-    post :import, on: :collection
+
+    collection do
+      get :new_import
+      post :import
+      post :bulk_delete
+    end
   end
 
   resources :departments

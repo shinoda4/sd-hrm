@@ -1,0 +1,14 @@
+<%# 1. 循环删除所有被选中的员工行 %>
+<% params[:ids].each do |id| %>
+  <%= turbo_stream.remove "employee_#{id}" %>
+<% end %>
+
+<%# 2. 彻底替换表单，使其回到初始隐藏状态 %>
+<%= turbo_stream.replace "bulk-delete-form" do %>
+  <%= render "bulk_delete_form" %>
+<% end %>
+
+<%# 3. (可选) 如果想重置全选框的状态 %>
+<%= turbo_stream.replace "select_all_container" do %>
+  <input type="checkbox" data-employee-target="selectAll" data-action="employee#toggleAll">
+<% end %>

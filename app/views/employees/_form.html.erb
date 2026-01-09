@@ -1,5 +1,4 @@
-
-<%= turbo_frame_tag "employee_form" do  %>
+<%= turbo_frame_tag "employee_form" do %>
   <%= form_with model: employee do |f| %>
 
     <div>
@@ -37,10 +36,10 @@
     <div>
       <%= f.submit "保存员工", data: { turbo: false } %>
       <% if employee.persisted? %>
-        <%= link_to "取消", employee_path(employee), data: { turbo: false} %>
-        <%= link_to "返回列表", employees_path %>
+        <%= link_to "取消", employee_path(employee), data: { turbo: false } %>
+        <%= link_to "返回列表", employees_path, data: { turbo: false } %>
       <% else %>
-        <%= link_to "返回列表", employees_path %>
+        <%= link_to "返回列表", employees_path, data: { turbo: false } %>
       <% end %>
     </div>
 

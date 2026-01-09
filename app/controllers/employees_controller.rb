@@ -4,7 +4,7 @@ class EmployeesController < ApplicationController
 
   # GET /employees
   def index
-    @employees = Employee.includes(:department, :manager, :user).order(:id).page params[:page]
+    @employees = Employee.includes(:department, :manager, :user).order(id: :desc).page params[:page]
 
     if params[:query].present?
       query = "%#{params[:query]}%"
@@ -68,6 +68,19 @@ class EmployeesController < ApplicationController
     redirect_to employees_path, alert: "导入失败：#{e.message}"
   end
 
+  def new_import
+
+  end
+
+  def bulk_delete
+    @ids = params[:ids]
+    Employee.where(id: @ids).destroy_all
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to employees_path, notice: "批量删除成功" }
+    end
+  end
 
   private
 
