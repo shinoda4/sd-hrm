@@ -1,0 +1,17 @@
+<div>
+  <label>开户银行：</label>
+  <%= bank_card.bank_name %>
+
+  <label>银行卡号：</label>
+  <%= bank_card.card_number %>
+
+  <label>支行：</label>
+  <%= bank_card.branch_name %>
+
+  <div>
+
+  </div>
+  <%= link_to "编辑", edit_employee_bank_card_path(@employee, bank_card), data: { turbo: false } %>
+
+  <%= link_to "删除", employee_bank_card_path(@employee, bank_card), data: { turbo_method: :delete, turbo_confirm: "确定要删除这张银行卡吗？" } %>
+</div>

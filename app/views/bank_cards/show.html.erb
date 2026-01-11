@@ -1,0 +1,21 @@
+<div class="mt-8">
+  <div class="flex justify-between items-center">
+    <h2 class="text-xl font-bold">银行卡信息</h2>
+    <%= link_to "添加银行卡", new_employee_bank_card_path(@employee) %>
+  </div>
+
+  <div class="grid gap-4 mt-4">
+    <% @employee.bank_cards.each do |card| %>
+      <div class="p-4 border rounded flex justify-between">
+        <div>
+          <p class="font-bold"><%= card.bank_name %></p>
+          <p class="text-sm text-gray-600"><%= card.card_number %></p>
+        </div>
+        <div>
+          <%= link_to "编辑", edit_employee_bank_card_path(@employee, card) %>
+          <%= button_to "删除", employee_bank_card_path(@employee, card), method: :delete %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

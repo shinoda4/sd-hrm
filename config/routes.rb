@@ -4,14 +4,17 @@ Rails.application.routes.draw do
 
   resources :home
   resources :employees do
-
+    resources :bank_cards
     collection do
       get :new_import
       post :import
       post :bulk_delete
+      post :save_profile
     end
   end
 
+  get "profile" => "employees#profile"
+  
   resources :departments
   resources :positions
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

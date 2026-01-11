@@ -60,13 +60,13 @@
         </div>
 
         <div class="col-span-1">
-          <%= link_to "详情", employee %>
+          <%= link_to "详情", employee, data: { turbo: false } %>
           <span>|</span>
-          <%= link_to "编辑", edit_employee_path(employee) %>
+          <%= link_to "编辑", edit_employee_path(employee), data: { turbo: false } %>
         </div>
       </div>
     <% end %>
-    
+
     <div>
       <%= paginate @employees, class: "mx-auto" %>
     </div>

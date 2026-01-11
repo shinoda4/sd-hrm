@@ -1,2 +1,20 @@
 <h1>编辑员工</h1>
+
+<%= link_to "返回", :back %>
+
+
+<% if @employee.persisted? %>
+  <%= link_to "返回详情", employee_path(@employee), data: { turbo: false } %>
+  <%= link_to "返回列表", employees_path, data: { turbo: false } %>
+<% else %>
+  <%= link_to "返回列表", employees_path, data: { turbo: false } %>
+<% end %>
+
+
+<h2>基本信息</h2>
 <%= render "employees/form", employee: @employee %>
+
+<h2>银行卡信息</h2>
+<% @employee.bank_cards.each do |bank_card| %>
+  <%= render 'bank_cards/bank_card', bank_card: bank_card %>
+<% end %>

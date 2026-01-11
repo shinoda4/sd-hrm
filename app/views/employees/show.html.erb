@@ -1,11 +1,16 @@
 <h1>员工详情</h1>
 
-<%= link_to "删除", @employee, data: { turbo_method: :delete, turbo_confirm: "确定删除吗？" } %>
 
 <%= render @employee %>
+
+<% @employee.bank_cards.each do |bank_card| %>
+  <%= render "bank_cards/bank_card", bank_card: bank_card %>
+<% end %>
 
 <hr>
 
 <%= link_to "返回列表", employees_path %>
 
 <%= link_to "编辑", edit_employee_path %>
+
+<%= link_to "删除", @employee, data: { turbo_method: :delete, turbo_confirm: "确定删除吗？" } %>

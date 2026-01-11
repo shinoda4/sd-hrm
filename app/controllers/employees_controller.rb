@@ -82,6 +82,23 @@ class EmployeesController < ApplicationController
     end
   end
 
+  def profile
+    if current_user.employee
+      @employee = current_user.employee
+    else
+      @employee = Employee.new
+    end
+  end
+
+  def save_profile
+    @employee = current_user.employee || current_user.build_employee
+    if @employee.update(employee_params)
+      redirect_to profile_path, notice: "资料已成功保存"
+    else
+      render :profile, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def set_employee

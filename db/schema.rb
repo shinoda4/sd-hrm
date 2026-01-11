@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_08_063729) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_09_150325) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "bank_cards", force: :cascade do |t|
+    t.string "bank_name"
+    t.string "branch_name"
+    t.string "card_number"
+    t.datetime "created_at", null: false
+    t.bigint "employee_id", null: false
+    t.boolean "is_default"
+    t.datetime "updated_at", null: false
+    t.index ["employee_id"], name: "index_bank_cards_on_employee_id"
+  end
 
   create_table "departments", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -60,6 +71,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_08_063729) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "bank_cards", "employees"
   add_foreign_key "employees", "departments"
   add_foreign_key "employees", "employees", column: "manager_id"
   add_foreign_key "employees", "positions"

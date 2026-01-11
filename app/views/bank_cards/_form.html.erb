@@ -1,0 +1,30 @@
+<%= form_with(model: [@employee, bank_card], class: "space-y-4") do |f| %>
+  <% if bank_card.errors.any? %>
+    <div class="text-red-500 text-sm">
+      <ul>
+        <% bank_card.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %></ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :bank_name, "开户银行" %>
+    <%= f.text_field :bank_name, placeholder: "如：中国工商银行" %>
+  </div>
+
+  <div>
+    <%= f.label :card_number, "银行卡号" %>
+    <%= f.text_field :card_number %>
+  </div>
+
+  <div>
+    <%= f.label :branch_name, "支行信息" %>
+    <%= f.text_field :branch_name, placeholder: "如：北京朝阳支行" %>
+  </div>
+
+  <div class="flex gap-2">
+    <%= f.submit "保存" %>
+    <%= link_to "取消", :back %>
+  </div>
+<% end %>

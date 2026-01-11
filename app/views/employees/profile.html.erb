@@ -1,0 +1,9 @@
+<% if @employee.persisted? %>
+  <h1>我的员工资料</h1>
+  <%= render @employee %>
+
+  <%= link_to "编辑", edit_employee_path(@employee) %>
+<% else %>
+  <h2>暂无资料，请创建</h2>
+  <%= render 'employees/profile_form', employee: @employee %>
+<% end %>
