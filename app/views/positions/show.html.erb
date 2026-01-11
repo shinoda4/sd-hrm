@@ -1,4 +1,3 @@
-
 <div>
   <div>
     <div>
@@ -9,25 +8,10 @@
 
     <div>
       <%= link_to "编辑", edit_position_url(@position) %>
-      <%= button_to "删除", @position, method: :delete %>
+      <%= link_to "删除", @position, data: { turbo_method: :delete, turbo_confirm: "确定删除吗？" } %>
     </div>
   </div>
 
+  <%= render "positions/position", position: @position %>
 
-  <div>
-    <label>
-      职位名称
-    </label>
-    <div>
-      <%= @position.name %>
-    </div>
-
-    <label>
-      职位描述
-    </label>
-
-    <div>
-      <%= @position.description %>
-    </div>
-  </div>
 </div>

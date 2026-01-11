@@ -10,9 +10,10 @@
     <% end %>
   </div>
 
-  <div class="grid grid-cols-3">
+  <div class="grid grid-cols-4">
     <div class="col-span-1 font-bold">职位名称</div>
     <div class="col-span-1 font-bold">描述</div>
+    <div class="col-span-1 font-bold">对应用户角色</div>
     <div class="col-span-1 font-bold">操作</div>
 
 
@@ -22,6 +23,9 @@
       </div>
       <div class="col-span-1">
         <span><%= position.description %></span>
+      </div>
+      <div class="col-span-1">
+        <span><%= position.role %></span>
       </div>
       <div class="col-span-1">
         <%= link_to "查看", position %>

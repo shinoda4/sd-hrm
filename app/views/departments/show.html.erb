@@ -20,16 +20,21 @@
       <h2>部门信息</h2>
 
       <div>
-        <div>
-          <span>上级部门:</span>
-          <span><%= @department.parent&.name || "无 (顶级部门)" %></span>
-        </div>
-
-        <div>
-          <span>描述:</span>
-          <p><%= @department.description %></p>
-        </div>
+        <label>部门经理</label>
+        <%= link_to @department.manager.full_name, employee_path(@department.manager) %>
       </div>
+
+
+      <div>
+        <label>上级部门:</label>
+        <span><%= @department.parent&.name || "无 (顶级部门)" %></span>
+      </div>
+
+      <div>
+        <label>描述:</label>
+        <p><%= @department.description %></p>
+      </div>
+
 
       <div>
         <h3>下级子部门:</h3>

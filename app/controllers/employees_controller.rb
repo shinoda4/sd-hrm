@@ -2,9 +2,11 @@ class EmployeesController < ApplicationController
   before_action :authenticate_user!
   before_action :set_employee, only: %i[ show edit update destroy ]
 
+  include Pundit::Authorization
   # GET /employees
   def index
-    @employees = Employee.includes(:department, :manager, :user).order(id: :desc).page params[:page]
+    authorize Employee
+    @employees = policy_scope(Employee).includes(:department, :user).order(id: :desc).page params[:page]
 
     if params[:query].present?
       query = "%#{params[:query]}%"
@@ -111,7 +113,6 @@ class EmployeesController < ApplicationController
       :last_name,
       :email,
       :department_id,
-      :manager_id,
       :position_id,
       :full_name
     )

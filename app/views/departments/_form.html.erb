@@ -32,6 +32,11 @@
     </div>
 
     <div>
+      <%= form.label :manager, "管理员", class: "block" %>
+      <%= form.collection_select :manager_id, Employee.joins(:position).where(positions: { name: "经理" }), :id, :full_name %>
+    </div>
+
+    <div>
       <%= form.submit "保存部门" %>
 
       <% if department.persisted? %>

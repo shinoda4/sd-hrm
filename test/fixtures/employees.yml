@@ -5,11 +5,11 @@ one:
   last_name: MyString
   user: one
   department: one
-  manager_id: 1
+
 
 two:
   first_name: MyString
   last_name: MyString
   user: two
   department: two
-  manager_id: 1
+

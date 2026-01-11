@@ -10,12 +10,13 @@
     <% end %>
   </div>
 
-  <div class="grid grid-cols-4">
+  <div class="grid grid-cols-5">
 
 
     <div class="col-span-1 font-bold">部门名称</div>
     <div class="col-span-1 font-bold">描述</div>
     <div class="col-span-1 font-bold">上级部门</div>
+    <div class="col-span-1 font-bold">部门经理</div>
     <div class="col-span-1 font-bold">操作</div>
 
 
@@ -41,7 +42,9 @@
               </span>
         <% end %>
       </div>
-
+      <div class="col-span-1">
+        <span><%= link_to department.manager.full_name, employee_path(department.manager) %></span>
+      </div>
       <div class="col-span-1">
         <%= link_to "查看", department %>
         <span>|</span>

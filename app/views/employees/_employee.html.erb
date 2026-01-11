@@ -4,5 +4,6 @@
 <p><strong>邮箱:</strong> <%= @employee.email %></p>
 <p><strong>部门:</strong> <%= @employee.department&.name %></p>
 <p><strong>职位:</strong> <%= @employee.position&.name %></p>
-<p><strong>直属经理:</strong> <%= @employee.manager&.full_name %></p>
+<p><strong>直属经理:</strong> <%= @employee.department&.manager&.full_name %></p>
 <p><strong>关联用户:</strong> <%= @employee.user&.email %></p>
+<p><strong>关联用户角色:</strong> <%= @employee.user&.role %></p>

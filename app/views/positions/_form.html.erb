@@ -24,6 +24,12 @@
     </div>
 
     <div>
+      <%= form.label :role, "关联系统权限", class: "block" %>
+      <%# 这里的 Position.roles.keys 会取出 ['employee', 'manager', 'hr', 'admin'] %>
+      <%= form.select :role, Position.roles.keys.map { |r| [r.humanize, r] } %>
+    </div>
+
+    <div>
       <%= form.submit "保存职位" %>
       <%= link_to "取消", positions_path %>
     </div>

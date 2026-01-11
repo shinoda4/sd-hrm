@@ -20,7 +20,7 @@
     <%= render "bulk_delete_form" %>
   </div>
   <%= turbo_frame_tag "employees_list" do %>
-    <div class="grid grid-cols-5">
+    <div class="grid grid-cols-6">
 
       <div class="col-span-1 font-bold flex items-center">
         <input type="checkbox" data-action="employee#toggleAll" data-employee-target="selectAll">
@@ -28,11 +28,12 @@
       <div class="col-span-1 font-bold">员工姓名 / 职位</div>
       <div class="col-span-1 font-bold">部门</div>
       <div class="col-span-1 font-bold">联系方式</div>
+      <div class="col-span-1 font-bold">职位</div>
       <div class="col-span-1 font-bold">操作</div>
     </div>
 
     <% @employees.each do |employee| %>
-      <div id="<%= dom_id employee %>" class="grid grid-cols-5">
+      <div id="<%= dom_id employee %>" class="grid grid-cols-6">
         <div class="col-span-1 flex items-center">
           <input type="checkbox"
                  value="<%= employee.id %>"
@@ -40,8 +41,8 @@
                  data-action="change->employee#updateState">
         </div>
         <div class="col-span-1">
-          <div>
-            <div><%= employee.full_name %></div>
+          <div class="<%= class_names('font-bold text-red-600': current_user.employee == employee) %>">
+            <%= employee.full_name %>
           </div>
         </div>
 
@@ -58,7 +59,9 @@
         <div class="col-span-1">
           <div><%= employee.email %></div>
         </div>
-
+        <div class="col-span-1">
+          <div><%= employee.position&.name %></div>
+        </div>
         <div class="col-span-1">
           <%= link_to "详情", employee, data: { turbo: false } %>
           <span>|</span>

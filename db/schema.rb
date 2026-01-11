@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_09_150325) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_11_160506) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -28,9 +28,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_09_150325) do
   create_table "departments", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"
+    t.bigint "manager_id"
     t.string "name"
     t.integer "parent_id"
     t.datetime "updated_at", null: false
+    t.index ["manager_id"], name: "index_departments_on_manager_id"
   end
 
   create_table "employees", force: :cascade do |t|
@@ -40,12 +42,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_09_150325) do
     t.string "first_name"
     t.string "full_name"
     t.string "last_name"
-    t.bigint "manager_id"
     t.bigint "position_id"
     t.datetime "updated_at", null: false
     t.bigint "user_id"
     t.index ["department_id"], name: "index_employees_on_department_id"
-    t.index ["manager_id"], name: "index_employees_on_manager_id"
     t.index ["position_id"], name: "index_employees_on_position_id"
     t.index ["user_id"], name: "index_employees_on_user_id"
   end
@@ -54,6 +54,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_09_150325) do
     t.datetime "created_at", null: false
     t.text "description", default: ""
     t.string "name"
+    t.integer "role"
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_positions_on_name", unique: true
   end
@@ -72,8 +73,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_09_150325) do
   end
 
   add_foreign_key "bank_cards", "employees"
+  add_foreign_key "departments", "employees", column: "manager_id"
   add_foreign_key "employees", "departments"
-  add_foreign_key "employees", "employees", column: "manager_id"
   add_foreign_key "employees", "positions"
   add_foreign_key "employees", "users"
 end

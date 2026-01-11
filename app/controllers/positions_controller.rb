@@ -2,6 +2,7 @@ class PositionsController < ApplicationController
 
   before_action :authenticate_user!
   before_action :set_position, only: %i[show edit update destroy]
+
   def index
     @positions = Position.all
   end
@@ -24,11 +25,9 @@ class PositionsController < ApplicationController
     end
   end
 
-
   def edit
 
   end
-
 
   def update
     if @position.update(position_params)
@@ -55,6 +54,6 @@ class PositionsController < ApplicationController
   end
 
   def position_params
-    params.require(:position).permit(:name, :description)
+    params.require(:position).permit(:name, :description, :role)
   end
 end
